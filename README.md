@@ -1,4 +1,26 @@
 # RAT - A dual Eurorack distortion module
+
+## MODUL.ARCORE panel / Rev A
+
+This fork adds a black, copper, gold and white **RAT** panel, with editable
+KiCad sources, fabrication Gerbers and a full-size fit template. The original
+module design and documentation are by [TOILmodular](https://github.com/TOILmodular/RAT).
+
+<img height="420" src="PanelDesign/rat-fitted.svg" alt="RAT MODUL.ARCORE panel with illustrative hardware">
+
+- **Fabrication instructions:** [PanelFab](PanelFab/README.md)
+- **Fabricator upload:** [Gerber ZIP](PanelFab/release/rat-panel-revA-gerbers.zip)
+- **Complete editable package:** [Project ZIP](PanelFab/rat-panel-revA-project.zip)
+- **Print at 100%:** [1:1 fit template](PanelFab/release/output/pdf/rat-panel-revA-1to1.pdf)
+- **Final exported layers:** [Gerber proof](PanelFab/release/rat-gerber-proof.png)
+- **Interactive preview:** [Download this self-contained HTML and open it in a browser](PanelDesign/rat-modularcore.html)
+
+The fabrication release passed KiCad DRC and independent Gerber/Excellon
+readback checks. Physical fit has not been tested; check the 1:1 template
+against the actual hardware and rails before ordering.
+
+## Original module documentation
+
 This module is a Eurorack version of the RAT guitar distortion pedal.
 It contains two separate circuits, using the OP07N op amp.
 The two inputs are normalled to each other.

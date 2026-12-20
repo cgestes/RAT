@@ -1,0 +1,4 @@
+07111aab44a0f1bd4b68fbc2fc1f7ae1c0a400ed12e2bdf6a2c9175c39b31298  kicad/rat-panel-revA.kicad_pcb
+44b95db43594162e34af6896e61bbcdd2ae25a7e3255309b8d5d909be71cbe23  kicad/rat-panel-revA.kicad_pro
+3d1985761590e1551c11d42065dfcacd62df440455188217e5f0a6f682f5c9de  rat-panel-revA-gerbers.zip
+c7a63fead4cccf86740a5d4c8ceb42f273b50f1ea150f23eb6677b32e846fdca  output/pdf/rat-panel-revA-1to1.pdf

@@ -1,0 +1,115 @@
+{
+  "width_mm": 39.99991,
+  "height_mm": 128.49974,
+  "source_x_min_mm": 0.0,
+  "origin": "top-left",
+  "holes": [
+    {
+      "x": 7.3,
+      "y": 2.9997400000000027,
+      "diameter": 3.2,
+      "kind": "Mount",
+      "label": "Mount"
+    },
+    {
+      "x": 32.7,
+      "y": 2.9997400000000027,
+      "diameter": 3.2,
+      "kind": "Mount",
+      "label": "Mount"
+    },
+    {
+      "x": 7.3,
+      "y": 125.49974,
+      "diameter": 3.2,
+      "kind": "Mount",
+      "label": "Mount"
+    },
+    {
+      "x": 32.7,
+      "y": 125.49974,
+      "diameter": 3.2,
+      "kind": "Mount",
+      "label": "Mount"
+    },
+    {
+      "x": 11.0,
+      "y": 98.49974,
+      "diameter": 6.101,
+      "kind": "Jack",
+      "label": "IN 1"
+    },
+    {
+      "x": 29.0,
+      "y": 98.49974,
+      "diameter": 6.101,
+      "kind": "Jack",
+      "label": "IN 2"
+    },
+    {
+      "x": 11.0,
+      "y": 113.49974,
+      "diameter": 6.101,
+      "kind": "Jack",
+      "label": "OUT 1"
+    },
+    {
+      "x": 29.0,
+      "y": 113.49974,
+      "diameter": 6.101,
+      "kind": "Jack",
+      "label": "OUT 2"
+    },
+    {
+      "x": 11.0,
+      "y": 23.499740000000003,
+      "diameter": 8.0,
+      "kind": "Pot",
+      "label": "DIST 1"
+    },
+    {
+      "x": 29.0,
+      "y": 23.499740000000003,
+      "diameter": 8.0,
+      "kind": "Pot",
+      "label": "DIST 2"
+    },
+    {
+      "x": 11.0,
+      "y": 48.49974,
+      "diameter": 8.0,
+      "kind": "Pot",
+      "label": "FILTER 1"
+    },
+    {
+      "x": 29.0,
+      "y": 48.49974,
+      "diameter": 8.0,
+      "kind": "Pot",
+      "label": "FILTER 2"
+    },
+    {
+      "x": 29.0,
+      "y": 73.49974,
+      "diameter": 8.0,
+      "kind": "Pot",
+      "label": "MIX 2"
+    },
+    {
+      "x": 11.0,
+      "y": 73.49974,
+      "diameter": 8.0,
+      "kind": "Pot",
+      "label": "MIX 1"
+    }
+  ],
+  "slug": "rat",
+  "title": "RAT",
+  "hp": 8,
+  "tagline": "BITE TWICE",
+  "repository": "RAT",
+  "notes": [
+    "The two MIX pot openings are corrected +0.459 mm in X to 11 and 29 mm, matching both control-PCB versions and the layout table.",
+    "The source outline, other 12 holes and all hole diameters are retained."
+  ]
+}
