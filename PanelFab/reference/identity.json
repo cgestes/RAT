@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "text": "MODUL.ARCORE",
+      "box_mm": [
+        11.492230000000001,
+        119.52109999999999,
+        28.50768,
+        122.43
+      ],
+      "characters": "MODUL.ARCORE",
+      "counters": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "text": "TOIL / PRO CO",
+      "box_mm": [
+        13.296679999999999,
+        124.2019,
+        26.703229999999998,
+        126.68
+      ],
+      "characters": "TOIL/PROCO",
+      "counters": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "finish": "white ink; three-dot and trace motif in solid ENIG",
+  "provenance": "Blanks de dingue JLCPCB signature; upstream credits from original module documentation"
+}

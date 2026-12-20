@@ -1,0 +1,8 @@
+{
+  "revision": "J1",
+  "module": "rat",
+  "renderer": "Orca native browser SVG/canvas",
+  "verification": "Shared family preview controls and mobile layout verified; same rendered SVG embedded in the individual page.",
+  "svg_sha256": "5a58674d094a203fa90da2bfa4c77cd1931e88269ef4becf846c012b655b94e6",
+  "png_sha256": "f565e4618756f11cabac738c71b9a63a6914dffeab4bc5fa3406bbe0473a1af4"
+}

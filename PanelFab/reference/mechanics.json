@@ -111,5 +111,9 @@
   "notes": [
     "The two MIX pot openings are corrected +0.459 mm in X to 11 and 29 mm, matching both control-PCB versions and the layout table.",
     "The source outline, other 12 holes and all hole diameters are retained."
-  ]
+  ],
+  "release_name": "rat-panel-revJ1",
+  "revision": "J1",
+  "finish": "JLCPCB gold hatch",
+  "credits": "TOIL / PRO CO"
 }

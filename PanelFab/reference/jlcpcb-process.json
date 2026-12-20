@@ -1,0 +1,15 @@
+{
+  "reference": "bambam.eng.branding/blanks-de-dingue/jlcpcb_fab.py",
+  "sha256": "a44766544e01e94821dd2c3d26dc9c935e956ba1df61819047473d427afaa7ec",
+  "selected_variant": "01-hatch",
+  "nominal_hatch_width_mm": 0.22,
+  "normal_hatch_pitch_mm": 0.64,
+  "outline_and_holes_changed": false,
+  "minimum_features_mm": {
+    "copper": 0.153,
+    "mask": 0.15,
+    "silkscreen": 0.15
+  },
+  "minimum_silk_mask_gap_mm": 0.15,
+  "minimum_artwork_edge_and_hole_clearance_mm": 0.5
+}

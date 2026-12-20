@@ -150,6 +150,9 @@ def background(m):
 
 
 def artwork(m):
+    if m['slug']=='chordseq':
+        from chordseq_art import artwork as chord_artwork
+        return chord_artwork(m)
     w,h=m['width_mm'],m['height_mm'];c=w/2;slug=m['slug'];t=Lettering()
     legends=labels(m)
     quiet=rect(0,0,w,h,'white')+rect(0,0,w,13.7,'black')+rect(0,118,w,h-118,'black')
@@ -203,6 +206,10 @@ def artwork(m):
 
 def rear_artwork(m):
     w,h=m['width_mm'],m['height_mm'];t=Lettering()
+    if m['slug']=='chordseq':
+        s=rect(0,0,w,h)+t.label('CHORDSEQ / THONK / REV A',w/2,120.8,3.8,WHITE,38)
+        s+=t.label('MODUL.ARCORE / TOIL / TIMMJN',w/2,125.7,3.0,WHITE,39)
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">{s}</svg>'
     s=rect(0,0,w,h)+t.label('MODUL.ARCORE',w/2,122.4,3.6,WHITE,min(24,w-5))
     s+=t.label(f'TOIL / {m["hp"]} HP',w/2,126.3,2.7,WHITE,min(18,w-8))
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">{s}</svg>'
@@ -231,7 +238,11 @@ def hardware(m,prefix):
             s+=circle(x,y,2.45,'#40433c',.3,'#777c72')+circle(x,y,1.55,'#151713',.4,'#191b17')
             s+=path(f'M{n(x-.4)} {n(y-.95)}l3.35 -.3q1.6 1.1 .15 2.2l-3.5 -.15Z','#81857a',.2,metal)
         elif k=='LED':
-            s+=circle(x,y,1.51,'#4e3318',.12,'#ba752a')+circle(x,y,1.1,'none',0,'#f2bf59')+circle(x-.35,y-.4,.35,'none',0,'#fff5cd')
+            lit=h.get('lit',True)
+            s+=circle(x,y,1.51,'#4e3318',.12,'#ba752a' if lit else '#3f2a1a')+circle(x,y,1.1,'none',0,'#f2bf59' if lit else '#53341d')+circle(x-.35,y-.4,.35,'none',0,'#fff5cd' if lit else '#8b5a2c')
+        elif k=='Button':
+            s+=circle(x,y+.2,2.85,'none',0,'#050606')+circle(x,y,2.65,'#80877d',.18,metal)
+            s+=circle(x,y,2.12,'#141813',.22,'#363c35')+circle(x-.25,y-.35,1.55,'none',0,'#454d42')
         else:
             s+=circle(x,y,2.65,'#7c8079',.15,metal)+circle(x,y,1.85,'#777c73',.2,'#acb0a5')
             s+=line(x-.9,y,x+.9,y,'#35392f',.45)+line(x,y-.9,x,y+.9,'#35392f',.45)

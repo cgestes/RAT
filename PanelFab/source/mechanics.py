@@ -20,12 +20,15 @@ def read_panel(path):
         if re.fullmatch(r'T\d+',row):tool=row[1:]
         elif match:=re.fullmatch(r'X(-?\d+)Y(-?\d+)',row):
             d=diam[tool]
-            kind={3.101:'LED',3.2:'Mount',6.101:'Jack',6.501:'Toggle',8.0:'Pot'}[d]
+            kind={3.101:'LED',3.2:'Mount',5.101:'Button',6.101:'Jack',6.501:'Toggle',8.0:'Pot'}[d]
             holes.append(dict(x=int(match[1])/1000-x0,y=h-int(match[2])/1000,diameter=d,kind=kind))
     return dict(width_mm=w,height_mm=h,source_x_min_mm=x0,origin='top-left',holes=holes)
 
 
 def verify(root,m):
+    if m['slug']=='chordseq':
+        from chordseq_mechanics import verify_chordseq
+        return verify_chordseq(root,m)
     if m['slug']=='wavefreaker':
         # The source table is in front view, measured from the lower left.
         layout=(root/'reference/original-layout.md').read_text()

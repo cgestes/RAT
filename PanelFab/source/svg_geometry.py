@@ -121,7 +121,7 @@ def load_svg(path, mechanical, production=True):
         if tag=='circle':
             x,y,r=[float(el.get(k)) for k in ['cx','cy','r']]
             if production and abs(r-1.94)<.00001:
-                r=2.12
+                r=2.50
                 adjustments['led_collars']+=1
             g=Point(x,y).buffer(r,quad_segs=max(24,math.ceil(math.sqrt(r)*18)))
         elif tag=='rect':
@@ -141,7 +141,7 @@ def load_svg(path, mechanical, production=True):
         for child in el:
             # The quiet zones also need clearance to the enlarged LED collars.
             if production and child.tag.endswith('circle') and child.get('r')=='2.25':
-                child.set('r','2.48')
+                child.set('r','2.90')
             fill,_=shape(child,Transform())
             if child.get('fill')=='white':visible|=fill
             elif child.get('fill')=='black':visible-=fill

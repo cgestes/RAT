@@ -1,6 +1,6 @@
 {
-  "revision": "A",
-  "target": "OSH Park After Dark 2-layer / nominal 1.6 mm / 1 oz / clear mask / black FR4 / ENIG / white ink",
+  "revision": "J1",
+  "target": "JLCPCB 2-layer FR4 / 1.6 mm / 1 oz / black solder mask / ENIG gold hatch / white ink",
   "kicad_version": "10.0.5",
   "drc_violations": 0,
   "geometry": {
@@ -116,7 +116,11 @@
     "notes": [
       "The two MIX pot openings are corrected +0.459 mm in X to 11 and 29 mm, matching both control-PCB versions and the layout table.",
       "The source outline, other 12 holes and all hole diameters are retained."
-    ]
+    ],
+    "release_name": "rat-panel-revJ1",
+    "revision": "J1",
+    "finish": "JLCPCB gold hatch",
+    "credits": "TOIL / PRO CO"
   },
   "production_adjustments": {},
   "source_verification": {
@@ -138,27 +142,61 @@
     ]
   },
   "validation": {
+    "identity": {
+      "F": [
+        {
+          "text": "MODUL.ARCORE",
+          "layer": "F.SilkS",
+          "characters": 12,
+          "minimum_glyph_gap_um": 230,
+          "counters_verified": true
+        },
+        {
+          "text": "TOIL / PRO CO",
+          "layer": "F.SilkS",
+          "characters": 10,
+          "minimum_glyph_gap_um": 230,
+          "counters_verified": true
+        }
+      ],
+      "B": [
+        {
+          "text": "MODUL.ARCORE",
+          "layer": "B.SilkS",
+          "characters": 12,
+          "minimum_glyph_gap_um": 230,
+          "counters_verified": true
+        },
+        {
+          "text": "TOIL / PRO CO",
+          "layer": "B.SilkS",
+          "characters": 10,
+          "minimum_glyph_gap_um": 230,
+          "counters_verified": true
+        }
+      ]
+    },
     "holes_verified": 14,
     "max_drill_error_mm": 0.00026,
     "outline_verified": true,
     "artwork": {
       "F": {
         "Cu": {
-          "area_mm2": 477.6908,
-          "xor_vs_prepared_mm2": 0.001572,
+          "area_mm2": 840.2988,
+          "xor_vs_prepared_mm2": 0.0016,
           "minimum_feature_um": 153,
           "feature_errors": 0
         },
         "Mask": {
-          "area_mm2": 186.3081,
-          "xor_vs_prepared_mm2": 0.000376,
-          "minimum_feature_um": 102,
+          "area_mm2": 467.0852,
+          "xor_vs_prepared_mm2": 0.00165,
+          "minimum_feature_um": 150,
           "feature_errors": 0
         },
         "SilkS": {
-          "area_mm2": 113.9176,
-          "xor_vs_prepared_mm2": 0.001478,
-          "minimum_feature_um": 127,
+          "area_mm2": 124.0757,
+          "xor_vs_prepared_mm2": 0.002416,
+          "minimum_feature_um": 150,
           "feature_errors": 0
         }
       },
@@ -172,23 +210,24 @@
         "Mask": {
           "area_mm2": 0.0,
           "xor_vs_prepared_mm2": 0.0,
-          "minimum_feature_um": 102,
+          "minimum_feature_um": 150,
           "feature_errors": 0
         },
         "SilkS": {
-          "area_mm2": 28.0899,
-          "xor_vs_prepared_mm2": 0.000284,
-          "minimum_feature_um": 127,
+          "area_mm2": 34.4642,
+          "xor_vs_prepared_mm2": 0.000596,
+          "minimum_feature_um": 150,
           "feature_errors": 0
         }
       }
     }
   },
   "sha256": {
+    "identity_artwork": "dbf256a41ade4e4b7553688c8239c0102fd74b2246468d14b2271328ffb7ed1d",
     "source_artwork": "17533c8492fee85ecb0d2c1cdd872f225e36719299e586e18ba1a094eb086db3",
-    "mechanical_definition": "8dd76fa93ff3192b803233ad47849b84cd0d942bddbd0267ba499ead948db1b9",
-    "board": "07111aab44a0f1bd4b68fbc2fc1f7ae1c0a400ed12e2bdf6a2c9175c39b31298",
-    "gerber_zip": "3d1985761590e1551c11d42065dfcacd62df440455188217e5f0a6f682f5c9de",
-    "print_proof": "c7a63fead4cccf86740a5d4c8ceb42f273b50f1ea150f23eb6677b32e846fdca"
+    "mechanical_definition": "28f5c6ee116c0794cdb1f1720d6c9a69fae00a1eb165d989a69af8f3ef3a37a4",
+    "board": "a9519b397ec71154c03860253b223e1cf6bedbb83d5b098fe76459cd50764938",
+    "gerber_zip": "5275d3a1c42866568bcdb91909371d7abfc0c5388a0cb817ea40f9b72693526b",
+    "print_proof": "188d9cfbeb54848471dd230e3a9d1b01c4234899f3dfa4e80acca673aedbfc1a"
   }
 }

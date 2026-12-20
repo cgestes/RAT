@@ -19,12 +19,13 @@ from gerbonara.utils import MM
 from klayout import db
 
 from svg_geometry import U, load_svg, region, keep_region, BLACK, CU, GOLD, WHITE
-from geometry import LIMIT, separate, repair, defects
+from geometry import LIMIT, separate, repair, defects, offset
+from identity import apply_identity, check_identity
 
 ROOT=Path(__file__).resolve().parents[1]
 from mechanics import load, verify
 M=load(ROOT) if (ROOT/'reference/mechanics.json').exists() else {}
-NAME=M.get('slug','panel')+'-panel-revA'
+NAME=M.get('release_name',M.get('slug','panel')+'-panel-revJ1')
 LAYERS='F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts'
 EXTENSIONS=('gtl','gbl','gts','gbs','gto','gbo','gm1','drl')
 ORIGIN=50
@@ -43,28 +44,36 @@ def mechanics():
 
 
 def prepare(m):
-    paint,changes=load_svg(ROOT/'reference/source-artwork.svg',m,production=False)
+    paint,changes=load_svg(ROOT/'reference/source-artwork.svg',m,production=m['slug']=='gargler')
+    paint=apply_identity(paint,ROOT,m)
     print('  SVG masks, holes and outlined type resolved.',flush=True)
-    paint=tuple(r & keep_region(m,.8,.60 if i<2 else .45) for i,r in enumerate(paint))
+    clearance=.80 if m['slug']=='gargler' else .65
+    paint=tuple(r & keep_region(m,.8,clearance) for i,r in enumerate(paint))
     front=separate(paint)
     w,h=m['width_mm'],m['height_mm']
     # Rear identification uses the footer only, leaving the control area bare.
-    rear,_=load_svg(ROOT/'reference/rear-artwork.svg',m,production=False)
+    rear=apply_identity(None,ROOT,m,back=True)
     back=separate(rear)
     for side,layers in zip('FB',[front,back]):
         for key,r in layers.items():
-            clip=keep_region(m,.8,.60 if key in ['Cu','Mask'] else .45)
+            clip=keep_region(m,.8,clearance)
             r=repair((r&clip).merged(),LIMIT[key],for_plot=True)
-            require((r-keep_region(m,.49,.381 if key in ['Cu','Mask'] else .20)).is_empty(),f'{side}.{key}: clearance changed during cleanup')
+            require((r-keep_region(m,.50,.50)).is_empty(),f'{side}.{key}: clearance changed during cleanup')
             layers[key]=r
             print(f'  {side}.{key}: {r.area()/U**2:.2f} mm2 / {r.count()} polygons',flush=True)
+    # Local grid repair can extend a mask edge by a few micrometres after
+    # clipping. Restore a 30 um copper margin after the final mask geometry, avoiding
+    # coincident edges whose boolean intersections round on the integer grid.
+    front['Cu']=repair((front['Cu']|offset(front['Mask'],30)).merged(),LIMIT['Cu'],for_plot=True)
+    require((front['Mask']-front['Cu']).is_empty(),'Prepared mask is not backed by copper')
+    require((front['Cu']-keep_region(m,.50,.50)).is_empty(),'Backing copper clearance')
     return [front,back],changes
 
 
 PREAMBLE='''(kicad_pcb (version 20241229) (generator "modul_arcore_panel")
  (general (thickness 1.6)) (paper "A4")
- (title_block (title "MODULE_TITLE / MODUL.ARCORE panel") (rev "A")
-   (comment 1 "Black FR4 / clear mask / ENIG / white legend")
+ (title_block (title "MODULE_TITLE / MODUL.ARCORE panel") (rev "J1")
+   (comment 1 "FR4 / black solder mask / ENIG gold hatch / white legend")
    (comment 2 "HOLE_COUNT non-plated holes; see mechanics and source verification report"))
  (layers (0 "F.Cu" signal) (2 "B.Cu" signal)
    (5 "F.SilkS" user "F.Silkscreen") (7 "B.SilkS" user "B.Silkscreen")
@@ -73,11 +82,11 @@ PREAMBLE='''(kicad_pcb (version 20241229) (generator "modul_arcore_panel")
  (setup (stackup
    (layer "F.SilkS" (type "Top Silk Screen") (color "White"))
    (layer "F.Paste" (type "Top Solder Paste"))
-   (layer "F.Mask" (type "Top Solder Mask") (color "Clear") (thickness 0.0152))
+   (layer "F.Mask" (type "Top Solder Mask") (color "Black") (thickness 0.0152))
    (layer "F.Cu" (type "copper") (thickness 0.0356))
-   (layer "dielectric 1" (type "core") (thickness 1.524) (material "FR4") (color "Black") (epsilon_r 4.35) (loss_tangent 0.02))
+   (layer "dielectric 1" (type "core") (thickness 1.524) (material "FR4") (color "Natural") (epsilon_r 4.35) (loss_tangent 0.02))
    (layer "B.Cu" (type "copper") (thickness 0.0356))
-   (layer "B.Mask" (type "Bottom Solder Mask") (color "Clear") (thickness 0.0152))
+   (layer "B.Mask" (type "Bottom Solder Mask") (color "Black") (thickness 0.0152))
    (layer "B.Paste" (type "Bottom Solder Paste"))
    (layer "B.SilkS" (type "Bottom Silk Screen") (color "White"))
    (copper_finish "ENIG") (dielectric_constraints no))
@@ -90,10 +99,11 @@ def board(stage,m,faces):
     folder=stage/'kicad'
     folder.mkdir()
     file=folder/(NAME+'.kicad_pcb')
-    uid=lambda key:uuid.uuid5(uuid.NAMESPACE_URL,'modul.arcore/'+m['slug']+'/revA/'+key)
+    uid=lambda key:uuid.uuid5(uuid.NAMESPACE_URL,'modul.arcore/'+m['slug']+'/revJ1/'+key)
     w,h=m['width_mm'],m['height_mm']
     with file.open('w') as f:
-        f.write(PREAMBLE.replace('MODULE_TITLE',m['title']).replace('HOLE_COUNT',str(len(m['holes']))))
+        title=m['title']+(' / '+m['variant'].upper() if m.get('variant') else '')
+        f.write(PREAMBLE.replace('MODULE_TITLE',title).replace('HOLE_COUNT',str(len(m['holes']))))
         f.write(f' (gr_rect (start 50 50) (end {50+w:.6f} {50+h:.6f}) (stroke (width 0.1) (type default)) (fill none) (layer "Edge.Cuts") (uuid "{uid("edge")}"))\n')
         for i,hole in enumerate(m['holes']):
             x,y,d=hole['x'],hole['y'],hole['diameter']
@@ -113,8 +123,8 @@ def board(stage,m,faces):
                         f.write(f'(xy {50+v.x/U:.3f} {50+v.y/U:.3f})')
                     f.write(f') (stroke (width 0) (type default)) (fill solid) (layer "{side}.{key}") (uuid "{uid(f"{side}.{key}.{j}")}"))\n')
         f.write(')\n')
-    project={'board':{'design_settings':{'rules':{'min_clearance':.153,'min_copper_edge_clearance':.381,
-             'min_hole_clearance':.381,'min_silk_clearance':.1,'min_track_width':.153,'min_text_thickness':.127},'meta':{'version':2}}},
+    project={'board':{'design_settings':{'rules':{'min_clearance':.153,'min_copper_edge_clearance':.5,
+             'min_hole_clearance':.5,'min_silk_clearance':.15,'min_track_width':.153,'min_text_thickness':.15},'meta':{'version':2}}},
              'meta':{'filename':NAME+'.kicad_pro','version':1}}
     file.with_suffix('.kicad_pro').write_text(json.dumps(project,indent=2)+'\n')
     return file
@@ -196,7 +206,7 @@ def validate(stage,m,faces):
             require(result.strange_polygon_check().is_empty(),f'{side}.{key} invalid polygons')
             issues=defects(result,LIMIT[key])
             require(issues.is_empty(),f'{side}.{key}: {issues.count()} narrow features')
-            edge=.49;hole=.381 if key in ['Cu','Mask'] else .20
+            edge=.50;hole=.50
             # Hole coordinates must be mirrored too when inspecting face-on rear art.
             mechanical=m if side=='F' else {**m,'holes':[{**v,'x':round(w*U)/U-v['x']} for v in m['holes']]}
             require((result-keep_region(mechanical,edge,hole)).is_empty(),f'{side}.{key}: clearance')
@@ -205,11 +215,14 @@ def validate(stage,m,faces):
             require(difference<max(.001,area*.001),f'{side}.{key}: Gerber changed geometry by {difference} mm2')
             layers[key]=result
             stats[key]={'area_mm2':round(area,4),'xor_vs_prepared_mm2':round(difference,6),'minimum_feature_um':LIMIT[key],'feature_errors':0}
-        require(layers['Mask'].separation_check(layers['SilkS'],100).is_empty(),f'{side} silk/mask spacing')
-        if side=='F':require(0<(layers['Cu']&layers['Mask']).area()<layers['Cu'].area(),'Missing gold or copper finish')
+        require(layers['Mask'].separation_check(layers['SilkS'],150).is_empty(),f'{side} silk/mask spacing')
+        if side=='F':
+            require(0<layers['Mask'].area()<layers['Cu'].area(),'Missing gold hatch or backing copper')
+            require((layers['Mask']-layers['Cu']).is_empty(),'Decorative mask opening without copper')
         else:require(layers['Cu'].is_empty() and layers['Mask'].is_empty(),'Rear copper and decorative mask must be empty')
         exported.append(layers);receipts[side]=stats
-    return exported,dict(holes_verified=len(m['holes']),max_drill_error_mm=round(max_error,7),outline_verified=True,artwork=receipts)
+    identity_checks=check_identity(ROOT,m,exported)
+    return exported,dict(identity=identity_checks,holes_verified=len(m['holes']),max_drill_error_mm=round(max_error,7),outline_verified=True,artwork=receipts)
 
 
 def main():
@@ -239,10 +252,10 @@ def main():
         check_proof(pdf,m)
         from presentation import publish_design
         publish_design(reread,m,ROOT.parent/'PanelDesign')
-        report={'revision':'A','target':'OSH Park After Dark 2-layer / nominal 1.6 mm / 1 oz / clear mask / black FR4 / ENIG / white ink',
+        report={'revision':'J1','target':'JLCPCB 2-layer FR4 / 1.6 mm / 1 oz / black solder mask / ENIG gold hatch / white ink',
                 'kicad_version':drc['kicad_version'],'drc_violations':len(drc['violations']),
                 'geometry':m,'production_adjustments':changes,'source_verification':verify(ROOT,m),'validation':checks,
-                'sha256':{'source_artwork':digest(ROOT/'reference/source-artwork.svg'),'mechanical_definition':digest(ROOT/'reference/mechanics.json'),
+                'sha256':{'identity_artwork':digest(ROOT/'reference/identity.svg'),'source_artwork':digest(ROOT/'reference/source-artwork.svg'),'mechanical_definition':digest(ROOT/'reference/mechanics.json'),
                           'board':digest(file),'gerber_zip':digest(archive),'print_proof':digest(pdf)}}
         (stage/'checks.json').write_text(json.dumps(report,indent=2)+'\n')
         (stage/'hole-map.json').write_text(json.dumps(m,indent=2)+'\n')

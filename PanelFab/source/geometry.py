@@ -3,7 +3,7 @@
 import pyclipper as pc
 from klayout import db
 
-LIMIT = {"Cu": 153, "Mask": 102, "SilkS": 127}
+LIMIT = {"Cu": 153, "Mask": 150, "SilkS": 150}
 
 
 def defects(r, minimum):
@@ -76,12 +76,27 @@ def repair(r, check, for_plot=False):
     raise ValueError(f"Could not resolve {issues.count()} features at {check} um")
 
 
+def hatch(field):
+    """Gold openings at 45 degrees: 0.22 mm width and 0.64 mm normal pitch."""
+    stripes=db.Region()
+    if field.is_empty():return stripes
+    b=field.bbox();x0,x1=b.left-10,b.right+10
+    for i in range((x0+b.bottom)//905-1,(x1+b.top)//905+1):
+        a=i*905
+        stripes.insert(db.Polygon([db.Point(x,y-x) for x,y in [(x0,a),(x1,a),(x1,a+311),(x0,a+311)]]))
+    return field & stripes
+
+
 def separate(paint):
-    metal, exposed, white = paint
-    silk = clean(white, 130, 130, LIMIT["SilkS"])
-    cu = clean(metal, 160, 160, LIMIT["Cu"])
-    # Leave room for mask registration and silk alignment. A window may
-    # extend over the black substrate, which does not take plating.
-    protected = offset(silk, 180)
-    mask = clean(offset(exposed & cu, 35) - protected, 125, 125, LIMIT["Mask"])
-    return {"Cu": cu, "Mask": mask, "SilkS": silk}
+    """Blanks de dingue JLCPCB Gold hatch separation, black mask and ENIG."""
+    metal,exposed,white=paint
+    silk=clean(white,134,140,LIMIT['SilkS'])
+    field=offset(offset(metal-exposed,-310),316)&metal
+    image=(metal-field)|exposed|hatch(field)
+    for keepout in (210,240,280,320):
+        mask=clean(image-offset(silk,keepout),158,162,LIMIT['Mask'])
+        if mask.separation_check(silk,152).is_empty():break
+    else:raise ValueError('Cannot keep white ink clear of gold')
+    cu=clean(metal|offset(mask,110),160,160,LIMIT['Cu'])
+    assert (mask-cu).is_empty(),'Decorative mask opening without copper'
+    return {'Cu':cu,'Mask':mask,'SilkS':silk}

@@ -1,23 +1,25 @@
 # RAT - A dual Eurorack distortion module
 
-## MODUL.ARCORE panel / Rev A
+## MODUL.ARCORE panel / Rev J1 / JLCPCB
 
-This fork adds a black, copper, gold and white **RAT** panel, with editable
-KiCad sources, fabrication Gerbers and a full-size fit template. The original
-module design and documentation are by [TOILmodular](https://github.com/TOILmodular/RAT).
+This fork adds a **JLCPCB Gold hatch** panel: black solder mask, exposed ENIG
+gold and white silkscreen. The MODUL.ARCORE signature follows Blanks de dingue;
+**TOIL / PRO CO** remains visible in white on both faces. Original module
+design and documentation: [TOILmodular](https://github.com/TOILmodular/RAT).
 
-<img height="420" src="PanelDesign/rat-fitted.svg" alt="RAT MODUL.ARCORE panel with illustrative hardware">
+<img height="420" src="PanelDesign/rat-fitted.png" alt="RAT JLCPCB Gold hatch panel with illustrative hardware">
 
-- **Fabrication instructions:** [PanelFab](PanelFab/README.md)
-- **Fabricator upload:** [Gerber ZIP](PanelFab/release/rat-panel-revA-gerbers.zip)
-- **Complete editable package:** [Project ZIP](PanelFab/rat-panel-revA-project.zip)
-- **Print at 100%:** [1:1 fit template](PanelFab/release/output/pdf/rat-panel-revA-1to1.pdf)
-- **Final exported layers:** [Gerber proof](PanelFab/release/rat-gerber-proof.png)
-- **Interactive preview:** [Download this self-contained HTML and open it in a browser](PanelDesign/rat-modularcore.html)
+- **Fabrication and ordering instructions:** [PanelFab](PanelFab/README.md)
+- **Upload this panel to JLCPCB:** [Gerber ZIP](PanelFab/release/rat-panel-revJ1-gerbers.zip)
+- **Complete editable package:** [Project ZIP](PanelFab/rat-panel-revJ1-project.zip)
+- **Print at 100%:** [1:1 fit template](PanelFab/release/output/pdf/rat-panel-revJ1-1to1.pdf)
+- **Front and rear exported layers:** [Gerber proof](PanelFab/release/rat-gerber-proof.png)
+- **Interactive preview:** [Download this HTML and open it in a browser](PanelDesign/rat-modularcore.html)
 
-The fabrication release passed KiCad DRC and independent Gerber/Excellon
-readback checks. Physical fit has not been tested; check the 1:1 template
-against the actual hardware and rails before ordering.
+Rev J1 replaces the earlier clear-mask release. All hole centres, diameters and
+the outline are unchanged. KiCad DRC, Gerber/Excellon readback and plotted
+logo/credit checks pass. Check the actual hardware against the 1:1 template
+and review JLCPCB's production files before manufacture.
 
 ## Original module documentation
 
