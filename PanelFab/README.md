@@ -6,14 +6,21 @@ The front signature follows the three-dot/trace MODUL.ARCORE mark from Blanks de
 Circuit credits **TOIL / PRO CO** are visible in white ink on both faces.
 The rear carries white identification only, with no copper artwork.
 
-## Use these files
+## Upload to JLCPCB
 
-- **Fabricator upload:** [Gerber ZIP](release/rat-panel-revJ1-gerbers.zip). One panel, seven Gerber layers and one metric Excellon file. All holes non-plated.
+**[Download UPLOAD-RAT-RevJ1.zip](../JLCPCB_UPLOAD/UPLOAD-RAT-RevJ1.zip)** and upload it intact, one design per order. Use **Replace File** on an existing order.
+
+This contains exactly seven Gerber layers and one metric Excellon file, with all holes non-plated. It is identical to [the validated Gerber ZIP](release/rat-panel-revJ1-gerbers.zip).
+
+**Do not upload `-project.zip`, the repository ZIP or a combined family bundle.** Editable packages contain source files and reference boards; they are not factory uploads. JLCPCB needs the [Gerber and drill files](https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-9) for this panel only.
+
+## Preview, verification and editing
+
 - **Editable project:** [KiCad project](release/kicad/rat-panel-revJ1.kicad_pro), with the `.kicad_pcb` alongside it.
 - **Actual-size fit template:** [A4 PDF](release/output/pdf/rat-panel-revJ1-1to1.pdf), front art and drill geometry at 1:1.
 - **Exported-layer render:** [rat-gerber-proof.png](release/rat-gerber-proof.png).
 - **Validation:** [checks.json](release/checks.json), [KiCad DRC](release/drc.json), [drill report](release/drill-report.txt), [checksums](release/SHA256SUMS.txt).
-- **Complete project:** [rat-panel-revJ1-project.zip](rat-panel-revJ1-project.zip), including fabrication files, sources, references and browser artwork.
+- **Source archive — do not upload to JLCPCB:** [rat-panel-revJ1-project.zip](rat-panel-revJ1-project.zip), including fabrication files, sources, reference boards and browser artwork.
 - **Interactive preview:** [PanelDesign](../PanelDesign/rat-modularcore.html). Self-contained HTML with fitted/artwork modes and hole overlay. The artwork comes from the re-read Gerbers; hardware is illustrative.
 
 ## Mechanical definition

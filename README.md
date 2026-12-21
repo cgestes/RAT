@@ -7,14 +7,28 @@ gold and white silkscreen. The MODUL.ARCORE signature follows Blanks de dingue;
 **TOIL / PRO CO** remains visible in white on both faces. Original module
 design and documentation: [TOILmodular](https://github.com/TOILmodular/RAT).
 
+### JLCPCB: upload this file
+
+**[Download UPLOAD-RAT-RevJ1.zip](https://raw.githubusercontent.com/cgestes/RAT/main/JLCPCB_UPLOAD/UPLOAD-RAT-RevJ1.zip)**
+
+Upload this ZIP intact as one design. On an existing order, use **Replace File**.
+It contains only seven Gerber layers and one non-plated drill file; the validated Rev J1 artwork is unchanged.
+**Do not upload an editable `-project.zip`, the repository ZIP or a combined family bundle.** Those contain sources and reference boards.
+See [JLCPCB_UPLOAD](JLCPCB_UPLOAD/README.md) for the upload instructions.
+
 <img height="420" src="PanelDesign/rat-fitted.png" alt="RAT JLCPCB Gold hatch panel with illustrative hardware">
 
 - **Fabrication and ordering instructions:** [PanelFab](PanelFab/README.md)
-- **Upload this panel to JLCPCB:** [Gerber ZIP](PanelFab/release/rat-panel-revJ1-gerbers.zip)
-- **Complete editable package:** [Project ZIP](PanelFab/rat-panel-revJ1-project.zip)
 - **Print at 100%:** [1:1 fit template](PanelFab/release/output/pdf/rat-panel-revJ1-1to1.pdf)
 - **Front and rear exported layers:** [Gerber proof](PanelFab/release/rat-gerber-proof.png)
 - **Interactive preview:** [Download this HTML and open it in a browser](PanelDesign/rat-modularcore.html)
+
+<details>
+<summary>Editable source archive — do not upload to JLCPCB</summary>
+
+[Download the complete source project](PanelFab/rat-panel-revJ1-project.zip), including editable artwork, reference boards and fabrication snapshots.
+
+</details>
 
 Rev J1 replaces the earlier clear-mask release. All hole centres, diameters and
 the outline are unchanged. KiCad DRC, Gerber/Excellon readback and plotted
